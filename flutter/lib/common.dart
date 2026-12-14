@@ -249,9 +249,9 @@ class MyTheme {
   MyTheme._();
 
   static const Color grayBg = Color(0xFFEFEFF2);
-  static const Color accent = Color(0xFF0071FF);
-  static const Color accent50 = Color(0x770071FF);
-  static const Color accent80 = Color(0xAA0071FF);
+  static const Color accent = Color(0xFF1F86AF);
+  static const Color accent50 = Color(0x771F86AF);
+  static const Color accent80 = Color(0xAA1F86AF);
   static const Color canvasColor = Color(0xFF212121);
   static const Color border = Color(0xFFCCCCCC);
   static const Color idColor = Color(0xFF00B6F0);
@@ -3069,7 +3069,9 @@ int versionCmp(String v1, String v2) {
 }
 
 String getWindowName({WindowType? overrideType}) {
-  final name = bind.mainGetAppNameSync();
+  var name = bind.mainGetAppNameSync();
+  // MR SUPORTE: o nome interno não aceita espaço (MR-SUPORTE); exibe com espaço.
+  if (name.startsWith('MR-SUPORTE')) name = name.replaceAll('-', ' ');
   switch (overrideType ?? kWindowType) {
     case WindowType.Main:
       return name;
